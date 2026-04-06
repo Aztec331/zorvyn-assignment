@@ -64,11 +64,11 @@ def get_records(
     start_date: Optional[date] = Query(None, description="Start date (YYYY-MM-DD)"),
     end_date: Optional[date] = Query(None, description="End date (YYYY-MM-DD)"),
     db: Session = Depends(get_db),
-    current_user=Depends(RoleChecker(["viewer", "analyst", "admin"]))
+    current_user=Depends(RoleChecker(["analyst", "admin"]))
 ):
     """
     Get all records with optional filters
-    Accessible by Viewer, Analyst, and Admin
+    Accessible by Analyst, and Admin
     """
     return record_service.get_records(db, type, category, start_date, end_date)
 
@@ -84,11 +84,11 @@ def get_records(
 def get_record(
     record_id: int,
     db: Session = Depends(get_db),
-    current_user=Depends(RoleChecker(["viewer", "analyst", "admin"]))
+    current_user=Depends(RoleChecker(["analyst", "admin"]))
 ):
     """
     Get record by ID
-    Accessible by Viewer, Analyst, and Admin
+    Accessible by Analyst, and Admin
     """
     return record_service.get_record_by_id(db, record_id)
 
